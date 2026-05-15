@@ -1,65 +1,111 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { motion } from "framer-motion";
+import Link from "next/link";
+
+export default function LandingPage() {
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { staggerChildren: 0.2 },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.8 } },
+  };
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="min-h-screen bg-gradient-to-b from-amber-50 via-orange-50 to-yellow-50 flex flex-col items-center justify-center overflow-hidden relative">
+      {/* Animated Decorative Elements */}
+      <div className="absolute top-0 left-0 w-80 h-80 bg-amber-300 rounded-full mix-blend-multiply filter blur-3xl opacity-15 animate-blob"></div>
+      <div className="absolute bottom-0 right-0 w-80 h-80 bg-orange-300 rounded-full mix-blend-multiply filter blur-3xl opacity-15 animate-blob animation-delay-2000"></div>
+      <div className="absolute top-1/2 left-1/3 w-72 h-72 bg-yellow-300 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-blob animation-delay-4000"></div>
+
+      {/* Main Content */}
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+        className="text-center px-6 max-w-4xl z-10"
+      >
+        {/* Logo/Tagline */}
+        <motion.div variants={itemVariants} className="mb-8">
+          <h1 className="text-7xl md:text-8xl font-black bg-gradient-to-r from-amber-900 via-orange-600 to-yellow-600 bg-clip-text text-transparent mb-2 leading-tight">
+            Jayra Lenn
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+          <p className="text-2xl md:text-3xl font-bold text-amber-800 italic">Artisanal Bakeshop</p>
+        </motion.div>
+
+        {/* Hero Description */}
+        <motion.p
+          variants={itemVariants}
+          className="text-lg md:text-xl text-amber-900 mb-4 font-light"
+        >
+          Handcrafted pastries, fresh-baked breads & delightful treats
+        </motion.p>
+
+        <motion.p
+          variants={itemVariants}
+          className="text-sm md:text-base text-orange-700 mb-12 max-w-2xl mx-auto leading-relaxed"
+        >
+          Discover the magic of authentic baking with every bite. From traditional recipes passed down through generations to innovative flavors, we bring warmth and joy to your table. Order online or visit us for an unforgettable experience.
+        </motion.p>
+
+        {/* Feature Highlights */}
+        <motion.div
+          variants={itemVariants}
+          className="flex flex-wrap justify-center gap-8 mb-12"
+        >
+          <div className="text-center">
+            <div className="text-4xl mb-2">🥐</div>
+            <p className="text-amber-800 font-semibold">Artisanal Crafted</p>
+          </div>
+          <div className="text-center">
+            <div className="text-4xl mb-2">🌾</div>
+            <p className="text-amber-800 font-semibold">Premium Ingredients</p>
+          </div>
+          <div className="text-center">
+            <div className="text-4xl mb-2">🎂</div>
+            <p className="text-amber-800 font-semibold">Custom Orders</p>
+          </div>
+        </motion.div>
+
+        {/* Action Buttons */}
+        <motion.div
+          variants={itemVariants}
+          className="flex flex-col sm:flex-row gap-6 justify-center items-center"
+        >
+          <Link href="/signup" className="w-full sm:w-auto">
+            <motion.button
+              whileHover={{ scale: 1.05, boxShadow: "0 20px 25px -5px rgba(217, 119, 6, 0.3)" }}
+              whileTap={{ scale: 0.95 }}
+              className="w-full px-10 py-4 bg-gradient-to-r from-amber-700 to-orange-600 text-white rounded-full font-bold shadow-xl hover:shadow-2xl transition-all uppercase tracking-wider text-sm"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              Order Now
+            </motion.button>
+          </Link>
+          <Link href="/login" className="w-full sm:w-auto">
+            <motion.button
+              whileHover={{ scale: 1.05, boxShadow: "0 20px 25px -5px rgba(120, 53, 15, 0.2)" }}
+              whileTap={{ scale: 0.95 }}
+              className="w-full px-10 py-4 bg-white text-amber-900 rounded-full font-bold shadow-lg hover:bg-amber-50 border-2 border-amber-700 transition-all uppercase tracking-wider text-sm"
             >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+              Sign In
+            </motion.button>
+          </Link>
+        </motion.div>
+
+        {/* Bottom CTA */}
+        <motion.p
+          variants={itemVariants}
+          className="mt-8 text-sm text-orange-700 font-medium"
+        >
+          ✨ Fresh baked daily • Local favorite • Order ahead available ✨
+        </motion.p>
+      </motion.div>
     </div>
   );
 }
